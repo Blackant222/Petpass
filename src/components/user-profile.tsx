@@ -6,14 +6,14 @@ export function UserProfile() {
       <Avatar className="h-9 w-9">
         <AvatarImage
           src="https://picsum.photos/seed/vet/100/100"
-          alt="Dr. Smith"
+          alt="دکتر رضایی"
         />
-        <AvatarFallback>DS</AvatarFallback>
+        <AvatarFallback>در</AvatarFallback>
       </Avatar>
-      <div className="grid gap-0.5 text-sm">
-        <div className="font-medium">Dr. Smith</div>
-        <div className="text-xs text-sidebar-foreground/70">
-          dr.smith@petpass.vet
+      <div className="grid gap-0.5 text-sm text-right">
+        <div className="font-medium">دکتر رضایی</div>
+        <div className="text-xs text-sidebar-foreground/70" dir="ltr">
+          dr.rezaei@petpass.vet
         </div>
       </div>
     </div>

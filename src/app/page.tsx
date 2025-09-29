@@ -1,126 +1,116 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
-import { Button } from '@/components/ui/button';
-import { PageHeader } from '@/components/page-header';
-import { PawPrint, Bell, Stethoscope, PlusCircle } from 'lucide-react';
-import { recentActivities, upcomingReminders, petData } from '@/lib/data';
-import { Badge } from '@/components/ui/badge';
+import { Button } from "@/components/ui/button";
+import { PawPrint, ShieldCheck, HeartPulse, Stethoscope } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-const StatCard = ({
-  title,
-  value,
-  icon: Icon,
-}: {
-  title: string;
-  value: string;
-  icon: React.ElementType;
-}) => (
-  <Card>
-    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-      <CardTitle className="text-sm font-medium">{title}</CardTitle>
-      <Icon className="h-4 w-4 text-muted-foreground" />
-    </CardHeader>
-    <CardContent>
-      <div className="text-2xl font-bold">{value}</div>
-    </CardContent>
-  </Card>
+const FeatureCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
+  <div className="flex flex-col items-center p-6 text-center bg-card rounded-lg shadow-md">
+    <div className="p-3 mb-4 bg-primary/10 rounded-full">
+      <Icon className="size-8 text-primary" />
+    </div>
+    <h3 className="mb-2 text-xl font-bold">{title}</h3>
+    <p className="text-muted-foreground">{description}</p>
+  </div>
 );
 
-export default function DashboardPage() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader title="Vet Dashboard">
-        <Button>
-          <PlusCircle />
-          New Prescription
-        </Button>
-      </PageHeader>
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" className="flex items-center gap-2">
+            <PawPrint className="size-8 text-primary" />
+            <h1 className="text-2xl font-bold">پت‌پَس</h1>
+          </Link>
+          <div className="flex items-center gap-4">
+            <Button variant="ghost" asChild>
+              <Link href="/auth/login">ورود</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/auth/register">ثبت نام</Link>
+            </Button>
+          </div>
+        </div>
+      </header>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <StatCard
-          title="Total Pets"
-          value={petData.length.toString()}
-          icon={PawPrint}
-        />
-        <StatCard title="Upcoming Appointments" value="8" icon={Bell} />
-        <StatCard title="Pending Prescriptions" value="3" icon={Stethoscope} />
-      </div>
+      <main className="flex-grow">
+        {/* Hero Section */}
+        <section className="relative py-20 text-center text-card-foreground">
+            <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{backgroundImage: "url('https://picsum.photos/seed/hero/1600/900')"}}
+                data-ai-hint="happy pet dog"
+            />
+            <div className="absolute inset-0 bg-black/60" />
+            <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-white">
+                مدیریت سلامت حیوان خانگی شما، به سادگی
+                </h2>
+                <p className="max-w-2xl mx-auto mt-6 text-xl text-gray-300">
+                پت‌پَس یک پلتفرم جامع برای مدیریت شناسنامه، سوابق واکسیناسیون، نسخه‌ها و گزارش‌های آزمایشگاهی حیوان خانگی شماست.
+                </p>
+                <div className="mt-10">
+                <Button size="lg" asChild>
+                    <Link href="/auth/register">همین حالا شروع کنید</Link>
+                </Button>
+                </div>
+            </div>
+        </section>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Pet</TableHead>
-                  <TableHead>Activity</TableHead>
-                  <TableHead>Time</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {recentActivities.map((activity) => (
-                  <TableRow key={activity.id}>
-                    <TableCell className="font-medium">
-                      {activity.petName}
-                    </TableCell>
-                    <TableCell>{activity.description}</TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {activity.timestamp}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+        {/* Features Section */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                ویژگی‌های اصلی پت‌پَس
+              </h2>
+              <p className="max-w-2xl mx-auto mt-4 text-lg text-muted-foreground">
+                تمام چیزی که برای مراقبت از سلامت دوست پشمالوی خود نیاز دارید.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <FeatureCard 
+                icon={ShieldCheck}
+                title="پاسپورت دیجیتال حیوان خانگی"
+                description="تمام اطلاعات مهم حیوان خانگی شما از جمله واکسن‌ها، داروها و مشخصات، در یک مکان امن."
+              />
+              <FeatureCard 
+                icon={HeartPulse}
+                title="پیگیری سلامت و درمان"
+                description="تاریخچه کامل درمان‌ها، داروها و گزارش‌های آزمایشگاهی را با خلاصه‌های هوشمند مشاهده کنید."
+              />
+              <FeatureCard 
+                icon={Stethoscope}
+                title="مدیریت آسان برای دامپزشکان"
+                description="ثبت سریع واکسن، صدور نسخه دیجیتال و دسترسی به سوابق پزشکی حیوانات تحت نظر شما."
+              />
+            </div>
+          </div>
+        </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Upcoming Reminders</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Pet</TableHead>
-                  <TableHead>Task</TableHead>
-                  <TableHead>Due</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {upcomingReminders.map((reminder) => (
-                  <TableRow key={reminder.id}>
-                    <TableCell className="font-medium">
-                      {reminder.petName}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="secondary">{reminder.task}</Badge>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {reminder.dueDate}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </div>
+        {/* Call to Action Section */}
+        <section className="bg-card py-20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight">
+              آماده‌اید تا بهترین مراقبت را برای حیوان خانگی خود فراهم کنید؟
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              به هزاران صاحب حیوان خانگی و دامپزشک بپیوندید.
+            </p>
+            <div className="mt-8">
+              <Button size="lg" asChild>
+                <Link href="/auth/register">ایجاد حساب کاربری رایگان</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-card border-t">
+        <div className="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} پت‌پَس. تمام حقوق محفوظ است.</p>
+        </div>
+      </footer>
     </div>
   );
 }

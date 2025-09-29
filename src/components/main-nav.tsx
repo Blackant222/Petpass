@@ -17,11 +17,11 @@ import Link from 'next/link';
 import { useSidebar } from '@/components/ui/sidebar';
 
 const links = [
-  { href: '/', label: 'Dashboard', icon: Home },
-  { href: '/pets', label: 'Pets', icon: PawPrint },
-  { href: '/prescriptions', label: 'Prescriptions', icon: Stethoscope },
-  { href: '/reports', label: 'Lab Reports', icon: Microscope },
-  { href: '/chatbot', label: 'AI Chatbot', icon: MessageSquare },
+  { href: '/dashboard', label: 'داشبورد', icon: Home },
+  { href: '/pets', label: 'حیوانات', icon: PawPrint },
+  { href: '/prescriptions', label: 'نسخه‌ها', icon: Stethoscope },
+  { href: '/reports', label: 'گزارش‌ها', icon: Microscope },
+  { href: '/chatbot', label: 'چت‌بات هوش مصنوعی', icon: MessageSquare },
 ];
 
 export function MainNav() {
@@ -29,8 +29,8 @@ export function MainNav() {
   const { state } = useSidebar();
 
   const isLinkActive = (href: string) => {
-    if (href === '/') {
-      return pathname === '/';
+    if (href === '/dashboard') {
+      return pathname === href;
     }
     return pathname.startsWith(href);
   };
@@ -46,6 +46,7 @@ export function MainNav() {
               tooltip={{
                 children: link.label,
                 hidden: state === 'expanded',
+                side: 'left'
               }}
             >
               <Link href={link.href}>
@@ -61,11 +62,11 @@ export function MainNav() {
           <SidebarMenuButton
             asChild
             isActive={pathname === '/settings'}
-            tooltip={{ children: 'Settings', hidden: state === 'expanded' }}
+            tooltip={{ children: 'تنظیمات', hidden: state === 'expanded', side: 'left' }}
           >
             <Link href="/settings">
               <Settings />
-              <span>Settings</span>
+              <span>تنظیمات</span>
             </Link>
           </SidebarMenuButton>
         </SidebarMenuItem>

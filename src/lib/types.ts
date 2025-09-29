@@ -41,7 +41,7 @@ export type Activity = {
 export type Reminder = {
   id: string;
   petName: string;
-  task: 'Vaccination' | 'Medication' | 'Checkup';
+  task: 'Vaccination' | 'Medication' | 'Checkup' | 'Anti-Parasitic';
   dueDate: string;
 };
 

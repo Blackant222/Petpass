@@ -17,8 +17,8 @@ import { UserProfile } from '@/components/user-profile';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'PetPass',
-  description: 'Your Digital Pet Health Companion',
+  title: 'پت‌پَس',
+  description: 'همراه دیجیتال سلامت حیوان خانگی شما',
 };
 
 export default function RootLayout({
@@ -27,23 +27,66 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="fa" dir="rtl" className="h-full">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className={cn('font-body antialiased h-full', 'dark')}>
+        <div className="hidden">
+            <SidebarProvider>
+            <div className="flex min-h-full">
+                <Sidebar>
+                <SidebarHeader>
+                    <Link href="/dashboard" className="flex items-center gap-2">
+                    <PawPrint className="size-8 text-primary" />
+                    <span className="text-xl font-semibold">پت‌پَس</span>
+                    </Link>
+                </SidebarHeader>
+                <SidebarContent>
+                    <MainNav />
+                </SidebarContent>
+                <SidebarFooter>
+                    <UserProfile />
+                </SidebarFooter>
+                </Sidebar>
+                <div className="flex flex-col flex-1">
+                <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 md:hidden">
+                    <SidebarTrigger />
+                    <Link href="/dashboard" className="flex items-center gap-2">
+                    <PawPrint className="size-7 text-primary" />
+                    <span className="text-lg font-semibold">پت‌پَس</span>
+                    </Link>
+                </header>
+                <SidebarInset>
+                    <main className="p-4 sm:p-6 lg:p-8">{children}</main>
+                </SidebarInset>
+                </div>
+            </div>
+            <Toaster />
+            </SidebarProvider>
+        </div>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+// This is a temporary wrapper to distinguish between auth/landing and app layouts.
+// In a real app, this would be handled by route groups.
+function AppLayout({ children }: { children: React.ReactNode }) {
+    return (
         <SidebarProvider>
           <div className="flex min-h-full">
             <Sidebar>
               <SidebarHeader>
-                <Link href="/" className="flex items-center gap-2">
+                <Link href="/dashboard" className="flex items-center gap-2">
                   <PawPrint className="size-8 text-primary" />
-                  <span className="text-xl font-semibold">PetPass</span>
+                  <span className="text-xl font-semibold">پت‌پَس</span>
                 </Link>
               </SidebarHeader>
               <SidebarContent>
@@ -56,9 +99,9 @@ export default function RootLayout({
             <div className="flex flex-col flex-1">
               <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 md:hidden">
                 <SidebarTrigger />
-                <Link href="/" className="flex items-center gap-2">
+                <Link href="/dashboard" className="flex items-center gap-2">
                   <PawPrint className="size-7 text-primary" />
-                  <span className="text-lg font-semibold">PetPass</span>
+                  <span className="text-lg font-semibold">پت‌پَس</span>
                 </Link>
               </header>
               <SidebarInset>
@@ -68,7 +111,5 @@ export default function RootLayout({
           </div>
           <Toaster />
         </SidebarProvider>
-      </body>
-    </html>
-  );
+    )
 }
