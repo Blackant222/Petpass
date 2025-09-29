@@ -62,7 +62,7 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     if (!tempRole) {
-      router.replace('/'); // FIX: Redirect to home if there's no temporary role.
+      router.replace('/');
     } else {
       setFeatures(tempRole === 'owner' ? ownerFeatures : vetFeatures);
     }
