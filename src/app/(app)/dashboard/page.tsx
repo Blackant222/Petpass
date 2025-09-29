@@ -28,11 +28,7 @@ export default function DashboardPage() {
     case 'admin':
       return <AdminDashboard />;
     default:
-        // This case should ideally not be reached if logic is correct
-        return (
-            <div>
-                <p>نقش کاربری مشخص نشده است. لطفاً دوباره وارد شوید.</p>
-            </div>
-        )
+      // This will be shown briefly before the redirect in useEffect kicks in
+      return null;
   }
 }
