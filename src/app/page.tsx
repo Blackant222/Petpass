@@ -1,10 +1,11 @@
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { PawPrint, ShieldCheck, HeartPulse, Stethoscope } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 const FeatureCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-  <div className="flex flex-col items-center p-6 text-center bg-card rounded-lg shadow-md">
+  <div className="flex flex-col items-center p-6 text-center bg-card rounded-lg shadow-md border">
     <div className="p-3 mb-4 bg-primary/10 rounded-full">
       <Icon className="size-8 text-primary" />
     </div>
@@ -22,7 +23,8 @@ export default function LandingPage() {
             <PawPrint className="size-8 text-primary" />
             <h1 className="text-2xl font-bold">پت‌پَس</h1>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Button variant="ghost" asChild>
               <Link href="/auth/login">ورود</Link>
             </Button>
@@ -35,18 +37,18 @@ export default function LandingPage() {
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative py-20 text-center text-card-foreground">
+        <section className="relative py-20 text-center">
             <div
                 className="absolute inset-0 bg-cover bg-center"
                 style={{backgroundImage: "url('https://picsum.photos/seed/hero/1600/900')"}}
                 data-ai-hint="happy pet dog"
             />
             <div className="absolute inset-0 bg-black/60" />
-            <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-white">
+            <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 text-white">
+                <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
                 مدیریت سلامت حیوان خانگی شما، به سادگی
                 </h2>
-                <p className="max-w-2xl mx-auto mt-6 text-xl text-gray-300">
+                <p className="max-w-2xl mx-auto mt-6 text-xl text-gray-200">
                 پت‌پَس یک پلتفرم جامع برای مدیریت شناسنامه، سوابق واکسیناسیون، نسخه‌ها و گزارش‌های آزمایشگاهی حیوان خانگی شماست.
                 </p>
                 <div className="mt-10">
@@ -89,7 +91,7 @@ export default function LandingPage() {
         </section>
 
         {/* Call to Action Section */}
-        <section className="bg-card py-20">
+        <section className="bg-muted/40 py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl font-extrabold tracking-tight">
               آماده‌اید تا بهترین مراقبت را برای حیوان خانگی خود فراهم کنید؟
@@ -106,7 +108,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="bg-card border-t">
+      <footer className="bg-background border-t">
         <div className="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} پت‌پَس. تمام حقوق محفوظ است.</p>
         </div>

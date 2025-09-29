@@ -1,5 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
+export type UserRole = 'owner' | 'vet' | 'admin';
+
 export type Pet = {
   id: string;
   name: string;
