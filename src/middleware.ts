@@ -30,6 +30,7 @@ export function middleware(request: NextRequest) {
   }
   
   const onAuthPage = isAuthPage(pathname);
+  const onPublicPage = isPublicPage(pathname);
 
   // If user is logged in
   if (isLoggedIn) {
@@ -45,8 +46,8 @@ export function middleware(request: NextRequest) {
   
   // If user is not logged in
   if (!isLoggedIn) {
-    // and trying to access a protected page (not auth, not public), redirect to login
-    if (!onAuthPage && !isPublicPage(pathname)) {
+    // and trying to access a protected page, redirect to login
+    if (!onAuthPage && !onPublicPage) {
         return NextResponse.redirect(new URL('/auth/login', request.url));
     }
   }

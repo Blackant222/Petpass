@@ -62,7 +62,7 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     if (!tempRole) {
-      router.replace('/');
+      router.replace('/auth/register');
     } else {
       setFeatures(tempRole === 'owner' ? ownerFeatures : vetFeatures);
     }
@@ -71,8 +71,7 @@ export default function OnboardingPage() {
   const handleComplete = () => {
     if (tempRole) {
       login(tempRole);
-      // Redirect to landing, middleware will handle redirect to dashboard
-      router.replace('/'); 
+      router.push('/dashboard'); 
     }
   };
 
