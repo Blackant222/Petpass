@@ -1,3 +1,5 @@
+'use server';
+
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
@@ -28,16 +30,25 @@ export function middleware(request: NextRequest) {
   }
   
   const onAuthPage = isAuthPage(pathname);
-  const onPublicPage = isPublicPage(pathname);
 
-  // If user is logged in and trying to access an auth page, redirect to dashboard
-  if (isLoggedIn && onAuthPage) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
+  // If user is logged in
+  if (isLoggedIn) {
+    // and trying to access an auth page, redirect to dashboard
+    if (onAuthPage) {
+      return NextResponse.redirect(new URL('/dashboard', request.url));
+    }
+    // and is on the landing page, redirect to dashboard
+    if (pathname === '/') {
+        return NextResponse.redirect(new URL('/dashboard', request.url));
+    }
   }
-
-  // If user is not logged in and trying to access a protected page, redirect to login
-  if (!isLoggedIn && !onAuthPage && !onPublicPage) {
-    return NextResponse.redirect(new URL('/auth/login', request.url));
+  
+  // If user is not logged in
+  if (!isLoggedIn) {
+    // and trying to access a protected page (not auth, not public), redirect to login
+    if (!onAuthPage && !isPublicPage(pathname)) {
+        return NextResponse.redirect(new URL('/auth/login', request.url));
+    }
   }
 
   return NextResponse.next();

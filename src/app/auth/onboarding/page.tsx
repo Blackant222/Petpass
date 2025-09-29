@@ -71,7 +71,8 @@ export default function OnboardingPage() {
   const handleComplete = () => {
     if (tempRole) {
       login(tempRole);
-      router.push('/dashboard');
+      // Redirect to landing, middleware will handle redirect to dashboard
+      router.replace('/'); 
     }
   };
 
