@@ -1,0 +1,72 @@
+# **App Name**: PetPass
+
+## Core Features:
+
+- Pet Profile Creation: Create and manage pet profiles with name, breed, sex, species, date of birth, microchip ID, primary photo upload, and default language selection.
+- Pet Health Timeline: Visual timeline view of all pet health activities including vaccinations, treatments, prescriptions, and lab reports in chronological order.
+- Prescription Viewing: View current and past prescriptions, download prescription PDFs with QR codes, track medication history, and monitor prescription status.
+- Lab Report Upload: Upload lab results and blood tests, view AI-generated summaries, access plain-language explanations, and track lab report history.
+- AI Chatbot Interaction: Chat with AI assistant for pet health questions, get timeline-aware responses, receive friendly non-clinical summaries, and access predefined health queries. It acts as a 'tool' and uses reasoning to determine when and if to reference stored information.
+- Reminder Management: Receive automated reminders for vaccinations and medications, view upcoming tasks, and manage notification preferences.
+- Data Export: Request complete pet health record exports, download vaccination-only reports, export prescription history, and access time-limited export files.
+- QR Code Sharing: Generate temporary QR access tokens for sharing pet records, control access scope (read-only, share-pdf), and manage token expiration.
+- Health Status Monitoring: View overall pet health status, track weight changes, monitor checkup schedules, and access health notes from vets.
+- Notification Center: Receive in-app notifications, manage communication preferences (email, SMS, push), and track notification history.
+- Pet ID Verification: Create and verify pet digital passports, validate pet information, and manage pet profile completeness.
+- Vaccine Sticker Scanning: Scan vaccine stickers with AI OCR, auto-fill vaccine information (name, brand, batch, expiry), and verify vaccine records.
+- Vaccination Management: Record vaccinations with batch numbers and expiry dates, set automated reminders, verify vaccination records, and apply digital stamps/signatures.
+- Anti-Parasitic Administration: Add anti-parasitic treatments, record dosage and administration dates, set reminder intervals (3-6 months), and verify treatment records.
+- Prescription Creation: Create prescriptions using three methods (STT dictation, QuickSelect from database, Manual input), manage prescription lifecycle (draft→active→completed), and generate prescription PDFs.
+- Prescription Management: Issue prescriptions with medication details, dosage, frequency, duration, and instructions, track prescription status, and manage prescription workflow.
+- Lab Report Verification: Verify uploaded lab reports, add vet notes and diagnosis, approve AI-generated summaries, and provide clinical insights.
+- Treatment Recording: Record non-prescription treatments (surgeries, checkups, therapies), add treatment notes, associate with clinic information, and track treatment history.
+- Vet Dashboard: View upcoming reminders, recent activity, quick actions for adding pets/creating prescriptions, and manage daily tasks.
+- Clinic Management: Manage clinic profile, upload clinic stamps and signatures, verify vet license numbers, and maintain clinic contact information.
+- Reminder System: Set and manage vaccination reminders, anti-parasitic reminders, prescription reminders, and treatment follow-ups.
+- Media Management: Upload and manage clinic stamps, signatures, treatment photos, and medical documents with OCR capabilities.
+- Pet Health Status Updates: Update overall pet health status, record weight measurements, schedule checkups, and add health notes.
+- User Management: View and manage all app users (owners, vets, admins), verify vet accounts, manage user roles, and handle user registration approvals.
+- Vet Verification: Verify vet license numbers, approve vet accounts, manage vet-clinic associations, and maintain vet credential database.
+- Clinic Management: Manage clinic profiles, verify clinic information, handle clinic registrations, and maintain clinic database.
+- Global Database Management: Add/remove medications to global database, manage vaccine database, update medication forms and doses, and maintain manufacturer information.
+- System Audit Logs: View comprehensive system logs, track user actions, monitor data changes, and access compliance reports.
+- Data Export Management: Monitor data export requests, manage export processing, handle export failures, and maintain export system.
+- System Settings: Configure app-wide settings, manage public/private settings, update system parameters, and control feature availability.
+- Communication Management: Monitor communication logs (email, SMS, push), track delivery status, handle communication failures, and manage notification systems.
+- Session Management: Monitor user sessions, manage session expiration, track user activity, and handle security sessions.
+- System Statistics: View system-wide statistics, monitor user counts, track pet registrations, and access performance metrics.
+- Database Maintenance: Run cleanup functions for expired sessions, manage QR token expiration, handle data export cleanup, and maintain system performance.
+- Global Vaccine Database: Manage global vaccine list, update vaccine types (rabies, dhppi, rcp, other), maintain manufacturer information, and set default intervals.
+- Global Medication Database: Manage global medication list, update medication forms (pill, liquid, topical, injection), maintain common doses, and update manufacturer data.
+- System Health Monitoring: Monitor system performance, track database health, manage system alerts, and handle system maintenance.
+- Pet Profile Management: Comprehensive pet profiles with species classification (dog, cat, bird, rabbit, hamster, fish, reptile, other), breed validation, unique QR codes, primary photo management, microchip tracking, and multi-language support (Persian/English).
+- Vaccination Tracker: Complete vaccination management with global vaccine database, automated reminders (puppies/kittens: 1,3,6,12 months; adults: annual), batch number tracking, expiry date monitoring, vet verification system with digital stamps and signatures, and species-specific reminder customization.
+- Prescription Management: Advanced prescription system with three creation methods (STT Speech-to-Text, QuickSelect from database, Manual input), complete lifecycle management (draft, active, completed, cancelled, expired), PDF generation with QR codes, medication database integration, and prescription status notifications.
+- Anti-Parasitic Management: Track anti-parasitic treatments with dosage and administration dates, default reminder intervals (3-6 months, vet configurable), global medication database integration, and vet verification system.
+- Lab Report Analysis: Upload and analyze lab results with AI-powered OCR text extraction, structured data extraction from documents, vet verification and notes system, plain-language summaries for owners, and comprehensive report management.
+- Treatment Tracking: Record non-prescription treatments (surgeries, checkups, therapies), track treatment history, vet notes and clinic information, and integrate with overall pet health timeline.
+- AI Chatbot: Intelligent chatbot for pet owners with pet history integration, simple health-related question answering, timeline awareness, and friendly non-clinical summaries. Marketing angle: "Your pocket vet buddy." It acts as a 'tool' and uses reasoning to determine when and if to reference stored information.
+- Clinic and Vet Management: Vet and clinic profiles with license verification, clinic stamp and signature management, vet-clinic associations, and comprehensive vet credential tracking.
+- User Role Management: Three-tier user system (Owners, Vets, System Admins) with role-based permissions, vet verification requirements, and comprehensive user session management.
+- Media Management: Centralized file storage with OCR capabilities, thumbnail generation, file size tracking, content type management, and secure file ownership.
+- Audit and Compliance: Complete audit trail for all data changes, user action logging, entity change tracking with payload details, and compliance-ready logging system.
+- Notification System: In-app notifications, communication logs (email, SMS, push), reminder management, and automated notification workflows.
+- Data Export and Portability: Complete data export functionality with multiple export types (full record, vaccinations only, prescriptions only), export status tracking, and time-limited file access.
+- QR Code System: Unique QR codes for each pet, temporary access tokens for sharing records, scannable pet identification, and time-limited access control.
+- Health Status Tracking: Overall pet health metrics, weight tracking with unit conversion, checkup scheduling, health notes, and comprehensive health monitoring.
+- System Settings: App-wide configuration management, public/private settings, setting type validation (string, number, boolean, json), and admin-controlled system parameters.
+- Database Integration: UUID-based primary keys, comprehensive foreign key relationships, optimized indexing strategy, helper functions for common queries, and performance-optimized schema design.
+- Multi-language Support: Built-in Persian (fa) and English (en) locale support, user preference management, and localized content delivery.
+- Security Features: Role-based access control, secure session management, temporary token system, and comprehensive security logging.
+- Performance Optimization: 15+ database indexes for optimal query performance, composite indexes for common operations, search optimization, and efficient data retrieval.
+- Data Integrity: Check constraints for date validations, referential integrity enforcement, business logic constraints, species-specific breed validation, and comprehensive data validation rules.
+
+## Style Guidelines:
+
+- Primary color: Forest green (#388E3C) to represent health and nature, fitting for a pet health management app.
+- Background color: Light gray (#F0F0F0) to provide a neutral backdrop that emphasizes content.
+- Accent color: Gold (#FFD700) to highlight key interactive elements.
+- Body and headline font: 'PT Sans', a humanist sans-serif that combines a modern look and a little warmth or personality, makes it suitable for both headlines or body text.
+- Clean, minimal design with card-based layouts, bottom navigation for mobile, material icons for navigation, and responsive design for both mobile and web platforms.
+- Soft Green (#4CAF50) for primary actions, Amber (#FFC107) for accents, Light Grey (#F4F6F8) for backgrounds, Charcoal (#212121) for text, and Red (#F44336) for errors and warnings.
+- Bottom navigation for fast access, card-based information display, simple input forms, and intuitive icon-based navigation system.
